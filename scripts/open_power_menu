@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 
-pms=( power_menu_0 power_menu_1 power_menu_2 )
+pms=( `hyprctl monitors | ag -o 'ID \d' | awk '{print $NF}'` )
 
-printf "%s\n" ${pms[@]} | xargs -I % $HOME/.local/bin/eww open %
+printf "%s\n" ${pms[@]} | xargs -I % $HOME/.local/bin/eww open power_menu_%
